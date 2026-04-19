@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History | HeartGuard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        :root { --brand-primary: #3b82f6; --text-main: #f8fafc; --text-muted: #94a3b8; --bg-body: #000000; --bg-card: #191a1c; --border-color: #334155; --danger: #ef4444; --success: #10b981; }
+        body { background-color: var(--bg-body); color: var(--text-main); min-height: 100vh; padding-bottom: 50px; }
+        
+        .navbar { display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 15px 5%; }
+        .brand-logo { color: var(--brand-primary); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+        .nav-btn { color: var(--text-muted); text-decoration: none; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border-color); margin-left: 10px; }
+        .nav-btn:hover { color: var(--text-main); background: #1e293b; }
+
+        .container { max-width: 1000px; margin: 40px auto 0; padding: 0 20px; }
+        .profile-header { background: var(--bg-card); border-radius: 16px; padding: 30px; display: flex; align-items: center; gap: 20px; border: 1px solid var(--border-color); margin-bottom: 30px; }
+        .avatar { width: 80px; height: 80px; border-radius: 50%; background: rgba(59, 130, 246, 0.2); color: var(--brand-primary); display: flex; justify-content: center; align-items: center; font-size: 2.5rem; }
+        .profile-info h1 { font-size: 1.8rem; font-weight: 600; }
+        
+        .history-card { background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-color); overflow: hidden; }
+        .card-header { padding: 25px 30px; border-bottom: 1px solid var(--border-color); background: #1e293b; }
+        
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { padding: 18px 30px; color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; border-bottom: 1px solid var(--border-color); }
+        td { padding: 18px 30px; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; }
+        
+        .badge { padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+        .badge-safe { background: rgba(16, 185, 129, 0.1); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-danger { background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" class="brand-logo"><i class="fas fa-heartbeat"></i> HeartGuard</a>
+        <div>
+            <a href="/" class="nav-btn"><i class="fas fa-chart-line"></i> New Analysis</a>
+            <a href="/logout" class="nav-btn" style="color:#f87171;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="avatar"><i class="fas fa-user-md"></i></div>
+            <div class="profile-info">
+                <h1>Assessor {{ name }}</h1>
+                <p style="color:var(--text-muted);"><i class="fas fa-shield-alt" style="color:var(--success);"></i> Secured Medical Records Access</p>
+            </div>
+        </div>
+
+        <div class="history-card">
+            <div class="card-header"><h3 style="color:var(--text-main);"><i class="fas fa-folder-open" style="color:var(--brand-primary);"></i> Patient Database</h3></div>
+            {% if history %}
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Date & Time</th><th>Patient Name</th><th>Result</th><th>BP</th><th>Age</th></tr></thead>
+                    <tbody>
+                        {% for row in history %}
+                        <tr>
+                            <td style="color:var(--text-muted);">{{ row[0] }}</td>
+                            <td style="font-weight:600; color:var(--brand-primary);">{{ row[1] }}</td> 
+                            <td>
+                                {% if 'High' in row[2] %}<span class="badge badge-danger"><i class="fas fa-exclamation-triangle"></i> High Risk</span>
+                                {% else %}<span class="badge badge-safe"><i class="fas fa-check-circle"></i> Low Risk</span>{% endif %}
+                            </td>
+                            <td>{{ row[4] }}</td> <td>{{ row[3] }}</td> 
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div style="text-align:center; padding: 60px;">
+                    <i class="fas fa-box-open" style="font-size:3rem; color:#334155; margin-bottom:20px;"></i>
+                    <h3 style="color:var(--text-main);">No Records Found</h3>
+                    <p style="color:var(--text-muted);">You haven't run any predictions yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
